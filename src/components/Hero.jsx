@@ -43,6 +43,38 @@ const Hero = ({ profileData }) => {
     hover: { scale: 1.1, transition: { duration: 0.2 } },
   };
 
+  // Word animation variants with typewriter effect
+  const wordVariants = {
+    hidden: { opacity: 0, width: 0 },
+    visible: (i) => ({
+      opacity: 1,
+      width: "auto",
+      transition: {
+        delay: i * 0.5,
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    }),
+  };
+
+  // Character animation for typewriter effect with loop
+  const charVariants = {
+    hidden: { opacity: 0, x: -10 },
+    visible: (i) => ({
+      opacity: 1,
+      x: 0,
+      transition: {
+        delay: i * 0.05,
+        duration: 0.1,
+        repeat: Infinity,
+        repeatDelay: 3,
+      },
+    }),
+  };
+
+  // Split title into words for animation
+  const titleWords = profileData.title ? profileData.title.split(' ') : [];
+
   return (
     <section id="hero" className="relative min-h-[90vh] flex items-center justify-center py-8 md:py-12 lg:py-16 px-4 overflow-hidden">
       {/* Background gradient */}
@@ -116,13 +148,32 @@ const Hero = ({ profileData }) => {
                 {profileData.name}
               </h1>
               
-              <motion.p
-                animate={{ opacity: [0.7, 1, 0.7] }}
-                transition={{ duration: 2.5, repeat: Infinity }}
-                className="text-2xl md:text-3xl lg:text-4xl font-bold text-orange-500 dark:text-orange-400"
-              >
-                {profileData.title}
-              </motion.p>
+              <motion.div className="text-2xl md:text-3xl lg:text-4xl font-bold text-orange-500 dark:text-orange-400 flex flex-wrap gap-3 md:gap-4">
+                {titleWords.map((word, i) => (
+                  <motion.span
+                    key={i}
+                    custom={i}
+                    variants={wordVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="inline-block px-3 md:px-4 py-1 md:py-2 rounded-lg bg-gradient-to-r from-orange-100 to-orange-50 dark:from-orange-900/30 dark:to-orange-800/20 border border-orange-200 dark:border-orange-700 shadow-md overflow-hidden"
+                  >
+                    <motion.span className="inline-block">
+                      {word.split('').map((char, charIdx) => (
+                        <motion.span
+                          key={charIdx}
+                          custom={i * word.length + charIdx}
+                          variants={charVariants}
+                          initial="hidden"
+                          animate="visible"
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </motion.span>
+                  </motion.span>
+                ))}
+              </motion.div>
               
               <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg">
                 Building innovative web solutions with modern technologies & best practices
@@ -178,7 +229,8 @@ const Hero = ({ profileData }) => {
               <motion.a
                 variants={itemVariants}
                 whileHover={{ scale: 1.05, x: 5 }}
-                href="https://drive.google.com/file/d/1HHXKLqDm0J1q7Q0J1q7Q0J1q7Q0J1q7Q/view"
+                href="https://drive.google.com/uc?export=download&id=1AL4fCDLseznjTLHMinl-gyUrlb11tqjM
+"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 md:p-5 rounded-xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-300 group border border-gray-100 dark:border-gray-700 hover:border-purple-500 dark:hover:border-purple-400"

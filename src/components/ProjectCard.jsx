@@ -158,7 +158,7 @@ const ProjectCard = ({ project }) => {
         </motion.div>
 
         {/* Challenges */}
-        {project.challenges && (
+        {/* {project.challenges && (
           <motion.div
             className="space-y-3 md:space-y-4 pt-4"
             initial={{ opacity: 0 }}
@@ -202,7 +202,7 @@ const ProjectCard = ({ project }) => {
               ))}
             </ul>
           </motion.div>
-        )}
+        )} */}
 
         {/* Improvements */}
         {project.improvements && (
@@ -274,7 +274,8 @@ const ProjectCard = ({ project }) => {
               </motion.span>
               Client
             </motion.a>
-            <motion.a
+            {project.links.server && (
+              <motion.a
               href={project.links.server}
               target="_blank"
               rel="noopener noreferrer"
@@ -291,6 +292,7 @@ const ProjectCard = ({ project }) => {
               </motion.span>
               Server
             </motion.a>
+            )}
             {project.links.live && (
               <motion.a
                 href={project.links.live}

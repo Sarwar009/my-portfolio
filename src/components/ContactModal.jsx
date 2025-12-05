@@ -81,7 +81,7 @@ const ContactModal = ({ isOpen, onClose, email }) => {
         transition={{ duration: 0.3 }}
         className="fixed inset-0 z-50 flex items-center justify-center px-4"
       >
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full max-h-[70vh] overflow-y-auto">
           {/* Header */}
           <div className="sticky top-0 bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6 flex justify-between items-center">
             <h2 className="text-2xl font-black">Get In Touch</h2>
@@ -106,7 +106,7 @@ const ContactModal = ({ isOpen, onClose, email }) => {
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="John Doe"
+                placeholder="your name"
                 required
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />

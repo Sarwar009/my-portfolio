@@ -31,10 +31,10 @@ const Projects = ({ projects }) => {
 
         {/* View More CTA */}
         <div className="mt-12 md:mt-20 text-center">
-          <button className="inline-flex items-center px-8 md:px-10 py-4 md:py-5 bg-gradient-to-r from-orange-500 via-orange-600 to-orange-500 hover:from-orange-600 hover:via-orange-700 hover:to-orange-600 text-white rounded-xl font-bold text-base md:text-lg transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-orange-500/50 gap-3 group">
-            <span>View All Projects</span>
+          <a href="https://github.com/Sarwar009/"><button className="inline-flex items-center px-8 md:px-10 py-4 md:py-5 bg-gradient-to-r from-orange-500 via-orange-600 to-orange-500 hover:from-orange-600 hover:via-orange-700 hover:to-orange-600 text-white rounded-xl font-bold text-base md:text-lg transition-all duration-300 transform hover:scale-110 hover:shadow-2xl hover:shadow-orange-500/50 gap-3 group">
+            <span>Go to my Github</span>
             <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
-          </button>
+          </button></a>
         </div>
       </div>
     </section>
